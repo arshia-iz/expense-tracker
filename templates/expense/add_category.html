@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>افزودن دسته‌بندی</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">ثبت</button>
+</form>
+
+<a href="{% url 'category_list' %}" class="button" style="background:#555">بازگشت</a>
+
+{% endblock %}

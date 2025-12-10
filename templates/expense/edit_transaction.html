@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>ویرایش تراکنش</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">ذخیره تغییرات</button>
+</form>
+
+<a href="{% url 'transaction_list' %}" class="button" style="background:#555">بازگشت</a>
+
+{% endblock %}

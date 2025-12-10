@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>آیا مطمئن هستید که می‌خواهید {{ type }} "{{ object }}" را حذف کنید؟</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">بله، حذف کن</button>
+    <a href="{% if type == 'دسته‌بندی' %}{% url 'category_list' %}{% else %}{% url 'transaction_list' %}{% endif %}" class="button" style="background:#555">انصراف</a>
+</form>
+
+{% endblock %}

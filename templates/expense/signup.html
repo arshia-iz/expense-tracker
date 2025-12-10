@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>ثبت نام کاربر جدید</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">ثبت نام</button>
+</form>
+
+<a href="{% url 'login' %}" class="button" style="background:#28a745;">ورود</a>
+
+{% endblock %}

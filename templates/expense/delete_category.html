@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>حذف دسته‌بندی</h1>
+
+<p>آیا مطمئن هستید می‌خواهید دسته‌بندی "{{ category.name }}" را حذف کنید؟</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" style="background:#dc3545">حذف</button>
+    <a href="{% url 'category_list' %}" class="button" style="background:#555">لغو</a>
+</form>
+
+{% endblock %}

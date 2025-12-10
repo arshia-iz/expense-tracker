@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense App</title>
+    <style>
+        body {
+            font-family: 'Vazir', sans-serif;
+            margin: 0;
+            padding: 0;
+            direction: rtl;
+            background: #f8f9fa;
+        }
+
+        nav {
+            background-color: #343a40;
+            color: #fff;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav a, nav button {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 8px;
+            font-weight: bold;
+        }
+
+        nav a:hover, nav button:hover {
+            opacity: 0.85;
+        }
+
+        nav button {
+            background: #dc3545;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 15px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #343a40;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #dee2e6;
+            text-align: right;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            color: #495057;
+        }
+
+        a.button, button.submit-btn {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        button.submit-btn {
+            border: none;
+            cursor: pointer;
+        }
+
+        a.button:hover, button.submit-btn:hover {
+            opacity: 0.85;
+        }
+
+        form input, form select {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-right span {
+            margin-left: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-left">
+        <a href="{% url 'home' %}">خانه</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'category_list' %}">دسته‌بندی‌ها</a>
+            <a href="{% url 'transaction_list' %}">تراکنش‌ها</a>
+        {% endif %}
+    </div>
+    <div class="nav-right">
+        {% if user.is_authenticated %}
+            <span>سلام، {{ user.username }}!</span>
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">خروج</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}" class="button">ورود</a>
+            <a href="{% url 'signup' %}" class="button">ثبت نام</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="container">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>لیست تراکنش‌ها</h1>
+
+<a href="{% url 'add_transaction' %}" class="button">+ افزودن تراکنش</a>
+
+<table>
+    <tr>
+        <th>دسته</th>
+        <th>مبلغ</th>
+        <th>تاریخ</th>
+        <th>عملیات</th>
+    </tr>
+
+    {% for t in transactions %}
+    <tr>
+        <td>{{ t.category }}</td>
+        <td>{{ t.amount }}</td>
+        <td>{{ t.date }}</td>
+        <td>
+            <a href="{% url 'edit_transaction' t.pk %}" class="button" style="background:#ffc107">ویرایش</a>
+            <a href="{% url 'delete_transaction' t.pk %}" class="button" style="background:#dc3545">حذف</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">هیچ تراکنشی ثبت نشده است.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

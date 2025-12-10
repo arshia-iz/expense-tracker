@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>به اپلیکیشن مدیریت هزینه خوش آمدید</h1>
+<p>برای شروع، دسته‌بندی‌ها و تراکنش‌های خود را اضافه کنید.</p>
+
+{% if user.is_authenticated %}
+    <a href="{% url 'category_list' %}" class="button">مشاهده دسته‌بندی‌ها</a>
+    <a href="{% url 'transaction_list' %}" class="button">مشاهده تراکنش‌ها</a>
+{% else %}
+    <a href="{% url 'signup' %}" class="button">ثبت نام</a>
+    <a href="{% url 'login' %}" class="button" style="background:#28a745;">ورود</a>
+{% endif %}
+
+{% endblock %}
